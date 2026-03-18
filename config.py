@@ -6,7 +6,7 @@ import numpy as np
 # PARAMETRY POPULACJI
 # -------------------
 N = 100           # początkowa liczba osobników w populacji
-maxN = 200       # maksymalna liczba osobników w populacji
+maxN = 7000       # maksymalna liczba osobników w populacji (globalnie)
 n = 2             # wymiar przestrzeni fenotypowej
 
 # --------------------
@@ -36,8 +36,8 @@ threshold = 0.1  # przykładowy próg do selekcji progowej (do ewentualnego uży
 
 # --------------------
 # PARAMETRY ŚRODOWISKA
-carbon = 400
-
+carbon = 2000
+carbon_radius = 0.75
 # --------------------
 # Początkowe alpha(t)
 alpha0 = np.array([0.0, 0.0])  
@@ -45,7 +45,7 @@ alpha0 = np.array([0.0, 0.0])
 c = np.array([0.0, 0.0])
 cc = np.array([0.5,0.5])
 delta = 0    # odchylenie standardowe dla fluktuacji
-max_generations = 3000  # liczba pokoleń do zasymulowania
+max_generations = 300  # liczba pokoleń do zasymulowania
 
 # ----------------------
 # PARAMETRY REPRODUKCJI

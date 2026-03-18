@@ -167,6 +167,10 @@ def main():
         #print("spawn =",spawn)
         #print("or",sum(spawn),"?")
 
+        if sum(og_pop) == 0:
+            print(f"Wszyscy wymarli w pokoleniu {generation}. Kończę symulację.")
+            break
+
         all_spawn_rates.append(float(sum(spawn)/sum(og_pop)))
         #print(all_spawn_rates)
         all_mut_rates.append(float(sum(mut)/sum(og_pop)))

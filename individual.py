@@ -1,6 +1,7 @@
 # individual.py
 
 import numpy as np
+import config
 
 class Individual:
     """
@@ -10,6 +11,7 @@ class Individual:
     def __init__(self, phenotype, coordinates):
         self.phenotype = phenotype
         self.coordinates = coordinates
+        self.carbon = config.carbon  # initially full resources
 
     def get_phenotype(self):
         return self.phenotype
@@ -22,3 +24,11 @@ class Individual:
 
     def set_coordinates(self, coordinates):
         self.coordinates = coordinates
+
+    def get_carbon(self):
+        return self.carbon
+
+    def update_carbon(self, quadtree, radius):
+        """Recalculate carbon based on the number of neighbours within *radius*."""
+        neighbors = quadtree.query_radius(self.coordinates, radius)
+        self.carbon = config.carbon - len(neighbors)

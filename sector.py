@@ -57,8 +57,7 @@ class Sector:
 
         og_pop = self.population.get_size()
 
-        survivors = threshold_selection(self.population, self.environment.get_optimal_phenotype(), self.sigma, config.threshold,
-                                        self.environment.get_current_carbon())
+        survivors = threshold_selection(self.population, self.environment.get_optimal_phenotype(), self.sigma, config.threshold)
 
         died = og_pop-len(survivors)
 
@@ -69,8 +68,7 @@ class Sector:
 
         if len(survivors) > 0:
 
-            fit_chosen = proportional_selection(self.population, self.environment.get_optimal_phenotype(), self.sigma, self.population.get_size(),
-                                                self.environment.get_current_carbon())
+            fit_chosen = proportional_selection(self.population, self.environment.get_optimal_phenotype(), self.sigma, self.population.get_size())
 
             #print(len(set(fit_chosen)), "gotowych do rozrodu")
             unfit_chosen = list(set(survivors) - set(fit_chosen))
@@ -117,13 +115,13 @@ class Sector:
 
             #print("z tych z trudnościami nie rusza się:",len(unfit_chosen))
 
-            self.population.add_individuals(spawned)
+            # self.population.add_individuals(spawned)
 
         #print(self.population.get_size(), "nowy total?")
 
-        # 4. Zmiana środowiska
-        self.environment.update(len(survivors))
+        # 4. Zmiana środowiska (alpha only, carbon is handled per-individual in Petri)
+        # self.environment.update()
 
         #print("rusza się:",len(movable))
 
-        return movable, self.population.get_size(), len(spawned), n_mutations, died, og_pop
+        return movable, spawned, self.population.get_size(), len(spawned), n_mutations, died, og_pop

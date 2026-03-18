@@ -19,16 +19,12 @@ def asexual_reproduction(survivors, maxN):
         return []
 
     spawn = [copy.deepcopy(ind) for ind in survivors]
+    return spawn
 
     '''while len(new_population) < maxN:
         #parent = copy.deepcopy(survivors[0])  # np. zawsze klonuj pierwszego (do testów)
         # W praktyce można klonować losowo: 
         parent = copy.deepcopy(np.random.choice(survivors))
         new_population.append(parent)'''
-
-    if len(spawn)+len(survivors)<=maxN:
-        return spawn
-    else:
-        return spawn[:(maxN-len(survivors))]
 
     #return new_population[:maxN]  # przycinamy, gdyby było za dużo
