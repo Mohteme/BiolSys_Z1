@@ -17,7 +17,7 @@ def plot_population(population, alpha, generation, save_path=None, show_plot=Tru
     y = [ind.get_phenotype()[1] for ind in population]
     
     plt.figure(figsize=(5, 5))
-    plt.scatter(x, y, label="Populacja", alpha=0.1)
+    plt.scatter(x, y, label="Populacja", alpha=0.5)
     plt.scatter([alpha[0]], [alpha[1]], color='red', label="Optimum", marker='X')
     plt.title(f"Pokolenie: {generation}")
     plt.xlim(-5, 5)
@@ -41,7 +41,7 @@ def plot_phys_space(population, generation, save_path=None, show_plot=True):
     y = [ind.get_coordinates()[0] for ind in population]
 
     plt.figure(figsize=(10, 5))
-    plt.scatter(x, y, label="Populacja", alpha=0.1)
+    plt.scatter(x, y, label="Populacja", alpha=0.5)
 
     #plt.xticks(np.arange(0, 28, 1))
     #plt.yticks(np.arange(0, 14, 1))

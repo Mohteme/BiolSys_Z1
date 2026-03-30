@@ -40,12 +40,17 @@ def proportional_selection(population, alpha, sigma, current_pop):
         probabilities = [f / total_fitness for f in fitnesses]
 
     new_individuals = []
-    for i in range(min(current_pop, config.maxN-current_pop)):
-        ind = individuals[i % len(individuals)]
-        carbon = ind.get_carbon()
-        if carbon != 0 and np.random.rand() < config.carbon/carbon:
-            chosen_idx = np.random.choice(range(len(individuals)), p=probabilities)
+    chosen_ids = []
+    for i in range(current_pop): #range(min(current_pop, config.maxN-current_pop)):
+         #[i % len(individuals)]
+         #carbon = ind.get_carbon()
+         #if carbon != 0 and np.random.rand() < config.carbon/carbon:
+        chosen_idx = np.random.choice(range(len(individuals)), p=probabilities)
+        if chosen_idx not in chosen_ids:
+            chosen_ids.append(chosen_idx)
+            #only one "division" per unit of time allowed; more fit->more chances to do the division but not more quickly
             new_individuals.append(individuals[chosen_idx])
+
 
     return new_individuals
 
